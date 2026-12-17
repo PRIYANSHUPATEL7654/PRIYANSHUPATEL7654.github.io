@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Priyanshu Patel | AI-Enabled Software Developer</title>
   <meta name="description" content="Portfolio of Priyanshu Patel — AI-Enabled Software Developer and AI/ML enthusiast in Ahmedabad. Python, FastAPI, RAG, LangGraph, machine learning and Android projects.">
   <meta name="author" content="Priyanshu Sureshbhai Patel">
-  <meta name="theme-color" content="#060912">
+  <meta name="theme-color" content="#f4f6f9">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Priyanshu Patel | AI-Enabled Software Developer">
   <meta property="og:description" content="AI-enabled web and mobile applications — RAG, machine learning, agent workflows and FastAPI backends.">
@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="css/style.css">
   <script>
     // Apply saved theme before paint (prevents a flash of the wrong theme)
-    try { const t = localStorage.getItem('pp-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    try { const t = localStorage.getItem('pp-mode'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
 </head>
 <body>
@@ -179,26 +179,30 @@
           <div class="glass contact-info reveal">
             <ul class="contact-list" id="contact-list"></ul>
           </div>
-          <form class="glass contact-form reveal" id="contact-form" novalidate>
+          <form class="glass contact-form reveal" id="contact-form" novalidate aria-labelledby="form-title">
+            <div class="form-head">
+              <h3 id="form-title">Send me a message</h3>
+              <p>Fill in the form and press <strong>Send message</strong> — your email app opens with everything ready, addressed to me. Nothing is stored on this website.</p>
+            </div>
             <fieldset class="seg">
-              <legend class="sr-only">Type of message</legend>
+              <legend class="seg-label">What is it about?</legend>
               <label><input type="radio" name="kind" value="Job opportunity" checked><span>Job opportunity</span></label>
               <label><input type="radio" name="kind" value="Project collaboration"><span>Project</span></label>
               <label><input type="radio" name="kind" value="Question"><span>Question</span></label>
             </fieldset>
             <div class="field">
               <label for="f-name">Your name</label>
-              <input id="f-name" name="name" type="text" autocomplete="name" required>
+              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="e.g. Rahul Sharma" required>
               <p class="err" id="e-name"></p>
             </div>
             <div class="field">
               <label for="f-email">Your email</label>
-              <input id="f-email" name="email" type="email" autocomplete="email" required>
+              <input id="f-email" name="email" type="email" autocomplete="email" placeholder="So I can reply to you" required>
               <p class="err" id="e-email"></p>
             </div>
             <div class="field">
               <label for="f-msg">Message</label>
-              <textarea id="f-msg" name="message" rows="5" required></textarea>
+              <textarea id="f-msg" name="message" rows="5" placeholder="e.g. We have an opening for a Python / AI developer and would like to talk to you…" required></textarea>
               <p class="err" id="e-msg"></p>
             </div>
             <button class="btn btn-primary magnetic" type="submit">Send message

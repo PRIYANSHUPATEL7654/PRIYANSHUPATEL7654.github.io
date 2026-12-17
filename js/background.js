@@ -18,6 +18,7 @@
   const frag = `
 precision highp float;
 uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse; uniform float uLight; uniform float uScroll;
+uniform vec3 uDeep; uniform vec3 uDeepL; uniform vec3 uC1; uniform vec3 uC2; uniform vec3 uC3;
 
 float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 float noise(vec2 p){
@@ -42,16 +43,16 @@ void main(){
   float band = sin((p.x*1.6 + p.y*2.4) + f*6.0 - uTime*.25);
   float ribbon = smoothstep(.82, 1., band) * .55 + smoothstep(.95, 1., band) * .6;
 
-  vec3 deep   = mix(vec3(.016,.027,.06),  vec3(.93,.95,.99), uLight);
-  vec3 blue   = mix(vec3(.12,.32,.95),    vec3(.45,.62,1.),  uLight);
-  vec3 cyan   = mix(vec3(.05,.72,.85),    vec3(.45,.85,.92), uLight);
-  vec3 violet = mix(vec3(.45,.22,.9),     vec3(.72,.6,.98),  uLight);
+  vec3 deep   = mix(uDeep, uDeepL, uLight);
+  vec3 blue   = mix(uC1, mix(uC1, vec3(1.), .45), uLight);
+  vec3 cyan   = mix(uC2, mix(uC2, vec3(1.), .45), uLight);
+  vec3 violet = mix(uC3, mix(uC3, vec3(1.), .45), uLight);
 
   vec3 col = deep;
   col = mix(col, blue,   smoothstep(.35, .95, f) * .85);
   col = mix(col, violet, smoothstep(.45, 1.0, length(q)) * .55);
   col = mix(col, cyan,   smoothstep(.55, 1.0, r.x) * .45);
-  col += ribbon * mix(vec3(.25,.55,1.), vec3(.3,.5,.9), uLight) * (.35 + .65*f);
+  col += ribbon * cyan * .45 * (.35 + .65*f);
 
   // keep the left/text side calmer and darker (dark theme), fade at edges
   float vign = smoothstep(1.25, .25, length(p*vec2(.9,1.1)));
@@ -85,6 +86,7 @@ void main(){
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
   const U = n => gl.getUniformLocation(prog, n);
+  const uDeep = U('uDeep'), uDeepL = U('uDeepL'), uC1 = U('uC1'), uC2 = U('uC2'), uC3 = U('uC3');
   const uRes = U('uRes'), uTime = U('uTime'), uMouse = U('uMouse'), uLight = U('uLight'), uScroll = U('uScroll');
 
   // Render at reduced resolution: the image is soft anyway and this keeps laptops/phones cool.
@@ -96,6 +98,11 @@ void main(){
     gl.uniform2f(uRes, canvas.width, canvas.height);
     if (paused) frame(0, true);
   }
+
+  // Corporate Navy shader colours: [deep (dark mode), deep (light mode), colour 1, colour 2, colour 3]
+  const PAL = [[.04, .07, .12], [.96, .97, .98], [.14, .25, .42], [.42, .56, .74], [.08, .15, .27]];
+  gl.uniform3fv(uDeep, PAL[0]); gl.uniform3fv(uDeepL, PAL[1]);
+  gl.uniform3fv(uC1, PAL[2]); gl.uniform3fv(uC2, PAL[3]); gl.uniform3fv(uC3, PAL[4]);
 
   let mouse = [0, 0], target = [0, 0], light = 0, lightTarget = 0, scroll = 0;
   let time = 8, last = performance.now(), raf = 0;

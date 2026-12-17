@@ -83,11 +83,11 @@
     renderTimeline('#train-list', D.training);
 
     $('#contact-list').innerHTML = [
-      { ic: 'mail', label: 'Email', text: D.email, href: 'mailto:' + D.email, copy: D.email },
-      { ic: 'phone', label: 'Phone', text: D.phone, href: 'tel:' + D.phone.replace(/\s/g, ''), copy: D.phone },
+      { ic: 'mail', label: 'Email', text: 'Send me an email', href: 'mailto:' + D.email, copy: D.email },
+      { ic: 'phone', label: 'Phone', text: 'Call me', href: 'tel:' + D.phone.replace(/\s/g, ''), copy: D.phone },
       { ic: 'pin', label: 'Location', text: D.location },
-      { ic: 'li', label: 'LinkedIn', text: 'priyanshu-patel', href: D.linkedin, ext: true },
-      { ic: 'gh', label: 'GitHub', text: 'PRIYANSHUPATEL7654', href: D.github, ext: true }
+      { ic: 'li', label: 'LinkedIn', text: 'View LinkedIn profile', href: D.linkedin, ext: true },
+      { ic: 'gh', label: 'GitHub', text: 'View GitHub profile', href: D.github, ext: true }
     ].map(c => `<li class="c-row"><span class="c-icon">${icon(c.ic)}</span>
         <div class="c-text"><small>${c.label}</small>${c.href
           ? `<a href="${esc(c.href)}"${c.ext ? ' target="_blank" rel="noopener"' : ''}>${esc(c.text)}${c.ext ? '<span class="sr-only"> (opens in a new tab)</span>' : ''}</a>`
@@ -153,15 +153,18 @@
     const w = Math.max(300, r.width || 560), h = Math.max(160, r.height || 190);
     cv.width = w * dpr; cv.height = h * dpr;
     const g = cv.getContext('2d'); g.scale(dpr, dpr);
-    const pal = [['#1e3a8a', '#4f8cff', '#22d3ee'], ['#312e81', '#8b5cf6', '#4f8cff'], ['#064e3b', '#10b981', '#a3e635'], ['#7c2d12', '#f59e0b', '#fb7185']][i % 4];
+    // colours come from the active palette, so covers always match the theme
+    const cs = getComputedStyle(root), v_ = n => cs.getPropertyValue(n).trim();
+    const a1 = v_('--accent'), a2 = v_('--accent-2'), a3 = v_('--accent-3');
+    const pal = [[a3, a1, a2], [a3, a2, a1], [a1, a3, a2], [a3, a1, a2]][i % 4];
     const bg = g.createLinearGradient(0, 0, w, h);
-    bg.addColorStop(0, '#060912'); bg.addColorStop(.55, pal[0]); bg.addColorStop(1, pal[1]);
+    bg.addColorStop(0, '#060606'); bg.addColorStop(.6, pal[0]); bg.addColorStop(1, pal[1]);
     g.fillStyle = bg; g.fillRect(0, 0, w, h);
     let seed = i * 9301 + 49297; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
     g.lineWidth = 1;
     if (i === 0) { // knowledge graph
       const pts = Array.from({ length: 34 }, () => [rnd() * w, rnd() * h]);
-      pts.forEach((a, x) => pts.forEach((b, y) => { const d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (x < y && d < 110) { g.strokeStyle = `rgba(160,200,255,${.5 - d / 240})`; g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); } }));
+      pts.forEach((a, x) => pts.forEach((b, y) => { const d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (x < y && d < 110) { g.globalAlpha = Math.max(0, .5 - d / 240); g.strokeStyle = pal[2]; g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); g.globalAlpha = 1; } }));
       pts.forEach(p => { g.fillStyle = pal[2]; g.beginPath(); g.arc(p[0], p[1], 2 + rnd() * 2.5, 0, 7); g.fill(); });
     } else if (i === 1) { // chat bubbles / catalog grid
       for (let y = 18; y < h; y += 34) for (let x = 18; x < w; x += 54) { g.fillStyle = `rgba(255,255,255,${.04 + rnd() * .12})`; g.beginPath(); g.roundRect ? g.roundRect(x, y, 40, 22, 7) : g.rect(x, y, 40, 22); g.fill(); }
@@ -169,7 +172,7 @@
       [[w * .55, h * .3, 140], [w * .62, h * .55, 100]].forEach(([x, y, bw]) => { g.beginPath(); g.roundRect ? g.roundRect(x, y, bw, 30, 12) : g.rect(x, y, bw, 30); g.fill(); });
       g.globalAlpha = 1;
     } else if (i === 2) { // yield bars + leaf veins
-      for (let k = 0; k < 18; k++) { const bh = 20 + rnd() * h * .6; g.fillStyle = `rgba(163,230,53,${.25 + rnd() * .4})`; g.fillRect(16 + k * (w / 18), h - bh, w / 18 - 8, bh); }
+      for (let k = 0; k < 18; k++) { const bh = 20 + rnd() * h * .6; g.globalAlpha = .3 + rnd() * .45; g.fillStyle = pal[2]; g.fillRect(16 + k * (w / 18), h - bh, w / 18 - 8, bh); g.globalAlpha = 1; }
       g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 2;
       g.beginPath(); g.moveTo(w * .62, h * .85); g.quadraticCurveTo(w * .7, h * .2, w * .9, h * .12); g.stroke();
       for (let k = 1; k < 6; k++) { const t = k / 6, x = w * (.62 + .28 * t), y = h * (.85 - .73 * t); g.beginPath(); g.moveTo(x, y); g.lineTo(x - 30, y - 18); g.moveTo(x, y); g.lineTo(x + 18, y + 22); g.stroke(); }
@@ -178,7 +181,7 @@
       g.strokeStyle = pal[2]; g.lineWidth = 2.5; g.beginPath();
       for (let x = 0; x <= w; x += w / 12) { const y = h * .35 - Math.sin(x / 50) * 18 - x / w * 30; x ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
     }
-    const v = g.createLinearGradient(0, 0, 0, h); v.addColorStop(.5, 'rgba(6,9,18,0)'); v.addColorStop(1, 'rgba(6,9,18,.55)');
+    const v = g.createLinearGradient(0, 0, 0, h); v.addColorStop(.5, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.55)');
     g.fillStyle = v; g.fillRect(0, 0, w, h);
   }
 
@@ -297,13 +300,16 @@
 
   /* ---------- Theme ---------- */
   function setTheme(t, announce) {
-    root.dataset.theme = t; store.set('pp-theme', t);
+    root.dataset.theme = t; store.set('pp-mode', t);
     const btn = $('#theme-toggle');
     btn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-    $('meta[name="theme-color"]').content = t === 'dark' ? '#060912' : '#f4f7fc';
+    $('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
     window.BG.setTheme(t === 'light');
+    redrawArt();
     if (announce) toast(`${t === 'dark' ? 'Dark' : 'Light'} theme`);
   }
+  function redrawArt() { $$('canvas[data-art]').forEach(c => drawArt(c, +c.dataset.art)); }
+
   const toggleTheme = () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true);
 
   /* ---------- Motion (background video) toggle ---------- */
@@ -407,7 +413,7 @@
   function chunks() {
     return [
       ...D.projects.map(p => ({ key: `${p.title} ${p.subtitle} ${p.categories.join(' ')} ${p.stack.join(' ')}`, body: `${p.summary} ${p.points.join(' ')}`,
-        text: `${p.title} — ${p.subtitle}\n${p.summary}\nStack: ${p.stack.join(', ')}${p.live ? '\nLive: ' + p.live : ''}` })),
+        text: `${p.title} — ${p.subtitle}\n${p.summary}\nStack: ${p.stack.join(', ')}${p.live ? `\n[Live demo](${p.live})` : ''}` })),
       ...D.skills.map(s => ({ key: `${s.group} ${s.items.join(' ')}`, body: '', text: `${s.group}: ${s.items.join(', ')}` })),
       ...[...D.education, ...D.training].map(x => ({ key: `${x.title} ${x.place}`, body: x.detail, text: `${x.title} — ${x.place} (${x.period}) ${x.detail}` }))
     ];
@@ -427,28 +433,37 @@
     const list = a => a.map(x => `• ${x.title} — ${x.place} (${x.period})${x.detail ? ', ' + x.detail : ''}`).join('\n');
     switch (intent) {
       case 'hello': return `Hello! I can tell you about Priyanshu's projects, skills, education or how to get in touch. What would you like to know?`;
-      case 'contact': return `Email: ${D.email}\nPhone: ${D.phone}\nLinkedIn: ${D.linkedin}\nGitHub: ${D.github}\n\nOr use the contact form at the bottom of the page.`;
-      case 'hire': return `Yes — Priyanshu is open to opportunities as an AI-enabled software developer / AI-ML role, based in ${D.location}. Reach out at ${D.email}.`;
+      case 'contact': return `You can reach Priyanshu here:\n• [Email](mailto:${D.email})\n• [Phone](tel:${D.phone.replace(/\s/g, '')})\n• [LinkedIn](${D.linkedin})\n• [GitHub](${D.github})\n\nOr use the contact form at the bottom of the page.`;
+      case 'hire': return `Yes — Priyanshu is open to opportunities as an AI-enabled software developer / AI-ML role, based in ${D.location}. [Send an email](mailto:${D.email}) to get in touch.`;
       case 'education': return list(D.education);
       case 'training': return list(D.training);
       case 'location': return `Priyanshu is based in ${D.location}.`;
       case 'language': return `Languages spoken: ${D.languages.join(', ')}.`;
-      case 'resume': return `You can download the resume from the "Download resume" button at the top, or here: ${new URL(D.resume, location.href).href}`;
+      case 'resume': return `Here it is: [Download resume](${D.resume})`;
       case 'projects': return D.projects.map(p => `• ${p.title} — ${p.subtitle}`).join('\n') + '\n\nAsk about any of them for details.';
       case 'skills': return D.skills.map(s => `${s.group}: ${s.items.join(', ')}`).join('\n\n');
       case 'about': return D.about.join('\n\n');
     }
     const hits = retrieve(q);
     if (hits.length) return 'Here is what I found:\n\n' + hits.join('\n\n');
-    return `I couldn't find that in this portfolio. Try asking about projects, skills, RAG, FastAPI or education — or email ${D.email}.`;
+    return `I couldn't find that in this portfolio. Try asking about projects, skills, RAG, FastAPI or education — or [send an email](mailto:${D.email}).`;
   }
   function bubble(text, me) {
     const p = document.createElement('p'); p.className = 'msg' + (me ? ' me' : '');
-    // linkify URLs safely
-    String(text).split(/(https?:\/\/[^\s]+)/g).forEach(part => {
-      if (/^https?:\/\//.test(part)) { const a = document.createElement('a'); a.href = part; a.textContent = part; a.target = '_blank'; a.rel = 'noopener'; p.append(a); }
-      else p.append(document.createTextNode(part));
-    });
+    // [label](link) becomes a labelled link, so raw URLs/addresses are never shown
+    const re = /\[([^\]]+)\]\(([^)\s]+)\)/g; let last = 0, m; const s = String(text);
+    while ((m = re.exec(s))) {
+      p.append(document.createTextNode(s.slice(last, m.index)));
+      const href = m[2], ok = /^(https:|mailto:|tel:|assets\/)/.test(href);
+      if (ok) {
+        const a = document.createElement('a'); a.href = href; a.textContent = m[1];
+        if (href.startsWith('https:')) { a.target = '_blank'; a.rel = 'noopener'; }
+        if (href.startsWith('assets/')) a.download = '';
+        p.append(a);
+      } else p.append(document.createTextNode(m[1]));
+      last = re.lastIndex;
+    }
+    p.append(document.createTextNode(s.slice(last)));
     $('#chat-log').append(p); $('#chat-log').scrollTop = 1e9;
   }
   function ask(q) {
@@ -501,7 +516,7 @@
 
   /* ---------- Boot ---------- */
   renderAll();
-  setTheme(root.dataset.theme || 'dark');
+  setTheme(root.dataset.theme || 'light');
   const savedMotion = store.get('pp-motion');
   if (reduceMotion && savedMotion !== 'on') setMotion(false); else if (savedMotion === 'off') setMotion(false); else setMotion(true);
   $$('main section[id]').forEach(s => secObs.observe(s));
