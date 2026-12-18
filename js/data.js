@@ -113,7 +113,7 @@ window.PORTFOLIO = {
   ],
 
   training: [
-    { period: "Ongoing", title: "Data Science and AI", place: "TOPS Technologies, Ahmedabad", detail: "Professional training — currently pursuing", type: "Training" },
+    { period: "Dec 2026", title: "Data Science and AI", place: "TOPS Technologies, Ahmedabad", detail: "Professional training — completed", type: "Training" },
     { period: "Coursework", title: "AWS Academy Cloud Foundations", place: "AWS Academy", detail: "Completed coursework", type: "Course" },
     { period: "Coursework", title: "AWS Academy Machine Learning Foundations", place: "AWS Academy", detail: "Completed coursework", type: "Course" },
     { period: "Coursework", title: "Introduction to C & C++", place: "Coursera", detail: "Completed coursework", type: "Course" }
