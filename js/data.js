@@ -13,10 +13,10 @@ window.PORTFOLIO = {
     "Agentic AI & RAG Builder"
   ],
   intro:
-    "I build AI-enabled web and mobile applications — from document intelligence and RAG pipelines to machine learning models and agent workflows.",
+    "Computer Science and Engineering graduate building mobile and AI-enabled applications with Python, Java, FastAPI, SQL and Firebase.",
   about: [
-    "Computer Science and Engineering graduate (B.Tech, Indus University, CGPA 9.33/10) with hands-on experience building mobile and AI-enabled applications.",
-    "I work mainly with Python, Java, FastAPI, SQL and Firebase, and my project work spans document intelligence, machine learning and agentic workflows — taken all the way from data and models to deployed, production-style apps."
+    "Computer Science and Engineering graduate (B.Tech, Indus University, CGPA 9.33/10) with hands-on experience developing mobile and AI-enabled applications.",
+    "My project work spans document intelligence, machine learning and agent-based workflows, taking applications from data and models through to deployed, production-style systems."
   ],
   location: "Ahmedabad, Gujarat, India",
   email: "priyanshuspatel.7654@gmail.com",
@@ -35,9 +35,9 @@ window.PORTFOLIO = {
 
   skills: [
     { group: "Languages", icon: "code", items: ["Python", "Java", "SQL", "XML", "Object-Oriented Programming"] },
-    { group: "Data Science & ML", icon: "chart", items: ["pandas", "NumPy", "scikit-learn", "Matplotlib", "Seaborn", "EDA", "NLP", "Classification", "Regression"] },
-    { group: "Model Development", icon: "flask", items: ["Data preprocessing", "Feature scaling", "Cross-validation", "Hyperparameter tuning"] },
-    { group: "AI & Backend", icon: "spark", items: ["FastAPI", "LangChain", "LangGraph", "CrewAI", "RAG", "MCP", "LLM integration & orchestration", "Prompt engineering", "Agentic AI"] },
+    { group: "Data Science & Machine Learning", icon: "chart", items: ["pandas", "NumPy", "scikit-learn", "Matplotlib", "Seaborn", "Exploratory Data Analysis", "NLP", "Classification", "Regression"] },
+    { group: "Model Development", icon: "flask", items: ["Data Preprocessing", "Feature Scaling", "Cross-Validation", "Hyperparameter Tuning"] },
+    { group: "AI & Backend", icon: "spark", items: ["FastAPI", "LangChain", "LangGraph", "CrewAI", "RAG", "MCP", "LLM Integration and Orchestration", "Prompt Engineering", "Agentic AI"] },
     { group: "Databases & Cloud", icon: "db", items: ["PostgreSQL", "MySQL", "Firebase", "ChromaDB", "Neon", "Render", "Cloudflare Pages"] },
     { group: "Frameworks & Tools", icon: "tool", items: ["SQLAlchemy", "Alembic", "Git / GitHub", "Docker", "VS Code", "Android Studio", "Figma", "Canva"] }
   ],
@@ -51,42 +51,42 @@ window.PORTFOLIO = {
       summary:
         "A responsive AI workspace that brings personal knowledge, learning, money, work and intelligence tools together under shared accounts, profiles, files and data.",
       points: [
-        "Built Knowledge features for document uploads, summaries, search and retrieval-augmented answers, and Learn features for quizzes and study guidance.",
-        "Implemented shared accounts and data across Knowledge, Learn, Money, Work and Intelligence, with financial analysis and task management features.",
-        "Developed a FastAPI and PostgreSQL backend with SQLAlchemy, Alembic migrations and JWT authentication; deployed the frontend and backend using Cloudflare Pages, Neon and Render."
+        "Built Knowledge features for document upload, summarization, search and retrieval-augmented answers, and Learn features for quizzes and study guidance.",
+        "Implemented shared accounts and data across the Knowledge, Learn, Money, Work and Intelligence modules, including financial analysis and task management features.",
+        "Developed a FastAPI and PostgreSQL backend with SQLAlchemy, Alembic migrations and JWT authentication; deployed the frontend and backend on Cloudflare Pages, Neon and Render."
       ],
-      stack: ["React", "Vite", "Python", "FastAPI", "Uvicorn", "Pydantic", "PostgreSQL", "SQLAlchemy", "Alembic", "psycopg", "JWT", "Argon2", "RAG", "Neon", "Render", "Cloudflare Pages"],
-      live: "https://129cfcbb.nexus-ai-dv9.pages.dev/"
+      stack: ["React", "Vite", "Python", "FastAPI", "Uvicorn", "Pydantic", "PostgreSQL", "SQLAlchemy", "Alembic", "psycopg", "JWT Authentication", "pwdlib/Argon2", "RAG", "Neon", "Render", "Cloudflare Pages"],
+      live: "https://nexus-ai-dv9.pages.dev"
     },
     {
       id: "store",
-      title: "Electronics Chatbot Store",
-      subtitle: "Product Q&A and Order System",
+      title: "ElectroChat AI",
+      subtitle: "AI Electronics Shopping Assistant",
       categories: ["AI / LLM", "Full-Stack"],
       summary:
-        "An online electronics catalog and shopping assistant for product discovery, catalog-grounded questions and order placement.",
+        "An AI-powered electronics storefront with product search, filtering, catalog-grounded Q&A, comparisons and a safe demo order workflow.",
       points: [
-        "Created a seeded catalog of 50 electronics products with category and search filters, product details and catalog-grounded answers; connected Gemini responses with a catalog-search fallback.",
-        "Implemented admin product create, update and delete operations, order creation and PostgreSQL-backed order records that persist after refresh.",
-        "Exposed store capabilities through MCP server tools for product and order operations."
+        "Built a 50-product catalog with search, category and price sorting, stock and product-detail views; used Gemini with a deterministic catalog fallback for reliable answers.",
+        "Implemented an AI assistant with independent multi-intent routing for combined requests such as highest-priced phones, lowest-priced laptops, mid-range watches and highest-capacity power banks, plus saved products and customer authentication.",
+        "Added admin product operations, persistent PostgreSQL orders, MCP tools and a demo-only payment gateway screen; deployed the frontend and FastAPI API on Render."
       ],
-      stack: ["React", "Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Gemini API", "MCP", "Render"],
+      stack: ["React", "Vite", "Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Gemini API", "MCP", "Docker", "Render"],
       live: "https://electronics-chatbot-store-frontend.onrender.com/"
     },
     {
-      id: "fasal",
-      title: "FasalScope",
-      subtitle: "AI Crop Planning and Leaf Screening",
-      categories: ["Machine Learning", "Full-Stack"],
+      id: "talentorbit",
+      title: "TalentOrbit",
+      subtitle: "AI Recruitment Automation Platform",
+      categories: ["AI / LLM", "Full-Stack"],
       summary:
-        "A crop advisory app combining data-driven yield planning with image-based leaf screening.",
+        "An AI-assisted recruitment platform that automates resume intake, candidate evaluation, assessments and offer workflows for HR teams.",
       points: [
-        "Built a yield planner from 6,974 Gujarat records across 27 districts, 28 crops and 14 years, with dataset-driven district, crop and season dropdowns and multi-unit conversion.",
-        "Preprocessed tabular data with one-hot encoding and compared Ridge, Random Forest and Extra Trees models using scikit-learn pipelines.",
-        "Added leaf screening with a pretrained ONNX MobileNetV3 classifier and visual focus map; delivered it as an installable PWA and deployed the Dockerized app on Render."
+        "Automated Gmail application processing with resume PDF/DOCX extraction, OCR support, duplicate detection and structured candidate profiles matched against active job openings.",
+        "Integrated Gemini-based email classification, ATS rubric scoring and assessment question generation with validated structured outputs and resilient retry handling.",
+        "Built timed candidate assessments with autosave and integrity events, secure offer acceptance, role-based Firebase authentication, HR dashboards and reports; deployed the PWA on Firebase Hosting and API on Render."
       ],
-      stack: ["React", "Vite", "Recharts", "PWA", "Python", "FastAPI", "pandas", "NumPy", "scikit-learn", "ONNX Runtime", "Pillow", "Docker", "Render"],
-      live: "https://fasalscope.onrender.com/"
+      stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "PWA", "Firebase Auth", "Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic", "Gemini", "Gmail API", "Docker", "Render", "Firebase Hosting"],
+      live: "https://talentorbit-24c5b.web.app/"
     },
     {
       id: "managemart",
@@ -98,10 +98,10 @@ window.PORTFOLIO = {
       points: [
         "Built inventory add/edit workflows with supplier-linked records for quantity, unit, category, purchase price, transport cost and MRP; new stock entries automatically populate purchase history.",
         "Created a dashboard with low-stock indicators, top-supplier and most-ordered-item insights, category summaries and visual sales charts.",
-        "Implemented supplier and transaction search, purchase and sales tracking, monthly income/expense summaries and year-wise analysis; recalculated profit totals when records changed.",
-        "Added Firebase email and Google sign-in, password recovery and persistent sessions, plus Excel import/export and PDF reports."
+        "Implemented supplier and transaction search, purchase and sales tracking, monthly income/expense summaries and year-wise analysis, with automatic profit recalculation when records change.",
+        "Added Firebase email and Google sign-in, password recovery and persistent sessions, along with Excel import/export and PDF reports for purchase history and supplier records."
       ],
-      stack: ["Java", "XML", "Android Studio", "Firebase Auth", "Cloud Firestore", "Realtime Database", "Excel / PDF export"],
+      stack: ["XML", "Java", "Android Studio", "Firebase Authentication", "Cloud Firestore", "Realtime Database", "Excel/PDF Import-Export"],
       live: ""
     }
   ],
