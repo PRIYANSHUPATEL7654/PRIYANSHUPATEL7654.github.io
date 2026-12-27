@@ -61,16 +61,16 @@ window.PORTFOLIO = {
     {
       id: "store",
       title: "ElectroChat AI",
-      subtitle: "AI Electronics Shopping Assistant",
+      subtitle: "3D AI Electronics Storefront",
       categories: ["AI / LLM", "Full-Stack"],
       summary:
-        "An AI-powered electronics storefront with product search, filtering, catalog-grounded Q&A, comparisons and a safe demo order workflow.",
+        "An AI-powered electronics storefront that combines grounded product discovery, an interactive 3D storefront and safe demo ordering.",
       points: [
-        "Built a 50-product catalog with search, category and price sorting, stock and product-detail views; used Gemini with a deterministic catalog fallback for reliable answers.",
-        "Implemented an AI assistant with independent multi-intent routing for combined requests such as highest-priced phones, lowest-priced laptops, mid-range watches and highest-capacity power banks, plus saved products and customer authentication.",
-        "Added admin product operations, persistent PostgreSQL orders, MCP tools and a demo-only payment gateway screen; deployed the frontend and FastAPI API on Render."
+        "Made 82 products across 17 categories easier to explore with search, category and price sorting, product details, stock visibility, comparisons and an auto-rotating 3D featured-product carousel built with Three.js.",
+        "Handled complex, independent multi-intent requests with Gemini and a deterministic catalog fallback, returning recommendations grounded in current catalog details, prices and stock.",
+        "Closed account and checkout trust gaps with customer sign-in, account and order-status views, password-protected admin operations and PostgreSQL-backed orders; added MCP tools and a demo gateway preview that never processes payments."
       ],
-      stack: ["React", "Vite", "Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Gemini API", "MCP", "Docker", "Render"],
+      stack: ["React", "Vite", "Three.js", "Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Gemini API", "MCP", "Docker", "Render"],
       live: "https://electronics-chatbot-store-frontend.onrender.com/"
     },
     {
@@ -79,11 +79,11 @@ window.PORTFOLIO = {
       subtitle: "AI Recruitment Automation Platform",
       categories: ["AI / LLM", "Full-Stack"],
       summary:
-        "An AI-assisted recruitment platform that automates resume intake, candidate evaluation, assessments and offer workflows for HR teams.",
+        "An AI recruitment automation platform that processes Gmail applications, builds structured candidate profiles, evaluates resumes and manages assessment and offer workflows for HR teams.",
       points: [
-        "Automated Gmail application processing with resume PDF/DOCX extraction, OCR support, duplicate detection and structured candidate profiles matched against active job openings.",
-        "Integrated Gemini-based email classification, ATS rubric scoring and assessment question generation with validated structured outputs and resilient retry handling.",
-        "Built timed candidate assessments with autosave and integrity events, secure offer acceptance, role-based Firebase authentication, HR dashboards and reports; deployed the PWA on Firebase Hosting and API on Render."
+        "Automated resume intake from Gmail with PDF/DOCX extraction, OCR support, duplicate detection and structured candidate profiles matched against active job openings.",
+        "Used Gemini for email classification, rubric-based ATS resume scoring and assessment generation with validated outputs and retry handling.",
+        "Built timed assessments with autosave and integrity monitoring, secure offer acceptance, role-based authentication, HR dashboards and reports; deployed on Firebase Hosting and Render."
       ],
       stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "PWA", "Firebase Auth", "Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic", "Gemini", "Gmail API", "Docker", "Render", "Firebase Hosting"],
       live: "https://talentorbit-24c5b.web.app/"
